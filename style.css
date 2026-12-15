@@ -1,0 +1,44 @@
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#fff;overflow:hidden;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#444}
+#v{position:fixed;left:-9999px;top:0;width:640px;height:360px}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+#hud{color:#fff;text-shadow:0 0 6px rgba(0,0,0,.4);position:fixed;left:0;right:0;bottom:calc(6vh + 84px);text-align:center;font-size:14px;font-weight:300;letter-spacing:.2em;opacity:.8;transition:opacity 1s;pointer-events:none}
+#dbg{position:fixed;left:14px;top:12px;font-size:12px;line-height:1.6;opacity:.7;white-space:pre;pointer-events:none;color:#222}
+
+#shot{position:fixed;left:50%;bottom:calc(6vh);transform:translateX(-50%);width:68px;height:68px;border-radius:50%;border:2px solid #fff;background:transparent;cursor:pointer;display:grid;place-items:center;transition:transform .15s,background .15s;filter:drop-shadow(0 0 3px rgba(0,0,0,.35))}
+#shot svg{display:block;width:36px;height:36px}
+#shot:hover{background:rgba(255,255,255,.18)} #shot:active{transform:translateX(-50%) scale(.94)}
+#shot.busy{pointer-events:none;opacity:.45}
+#count{position:fixed;inset:0;display:grid;place-items:center;font-size:min(34vh,260px);font-weight:200;color:#fff;text-shadow:0 0 18px rgba(0,0,0,.35);pointer-events:none;opacity:0}
+#count.pop{animation:pop 1s ease-out}
+@keyframes pop{0%{opacity:0;transform:scale(1.5)}15%{opacity:1}100%{opacity:.0;transform:scale(.85)}}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none}
+#flash.go{animation:fl .5s ease-out}
+@keyframes fl{0%{opacity:.95}100%{opacity:0}}
+#stack{position:fixed;right:22px;bottom:calc(6vh - 4px);width:104px;height:78px;border:0;background:none;cursor:pointer;display:none}
+#stack.on{display:block}
+#stack canvas{position:absolute;right:0;bottom:0;width:104px;height:auto;aspect-ratio:16/9;object-fit:cover;border:3px solid #fff;border-radius:3px;box-shadow:0 2px 10px rgba(0,0,0,.28);transition:transform .25s}
+#stack canvas.new{animation:drop .4s cubic-bezier(.2,1.3,.4,1)}
+@keyframes drop{0%{transform:translateY(-60px) scale(1.3);opacity:0}100%{opacity:1}}
+#stack b{position:absolute;right:-8px;top:-10px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#222;color:#fff;font:500 12px/22px sans-serif;z-index:5}
+#gallery{position:fixed;inset:0;background:#fff;z-index:20;overflow:auto;padding:84px 28px 40px}
+#gallery[hidden]{display:none}
+#exit{position:fixed;left:18px;top:18px;z-index:22;border:1px solid #222;background:#fff;color:#222;font:400 14px/1 inherit;font-family:inherit;padding:11px 16px;border-radius:22px;cursor:pointer}
+#exit:hover{background:#222;color:#fff}
+#gtitle{position:fixed;left:0;right:0;top:24px;text-align:center;font-weight:300;letter-spacing:.18em;font-size:14px;color:#222;pointer-events:none}
+#gnum{opacity:.45;margin-left:8px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;max-width:1200px;margin:0 auto}
+#grid canvas{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;cursor:pointer;background:#eee;border-radius:2px}
+#empty{display:none;text-align:center;margin-top:30vh;font-weight:300;letter-spacing:.1em;opacity:.5}
+#big{position:fixed;inset:0;z-index:25;background:rgba(255,255,255,.97);display:grid;place-items:center;padding:70px 20px 20px}
+#big[hidden]{display:none}
+#big canvas{max-width:100%;max-height:100%;box-shadow:0 4px 30px rgba(0,0,0,.2)}
+
+#sound{position:fixed;right:18px;top:16px;z-index:9;border:1.5px solid #fff;background:rgba(0,0,0,.18);color:#fff;font:400 13px/1 inherit;font-family:inherit;padding:10px 14px;border-radius:20px;cursor:pointer;text-shadow:0 0 5px rgba(0,0,0,.4);animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.5}}
+.arrow{position:fixed;top:50%;transform:translateY(-50%);width:44px;height:84px;border:0;background:none;cursor:pointer;z-index:8;filter:drop-shadow(0 0 3px rgba(0,0,0,.35));opacity:.85;transition:opacity .15s}
+.arrow:hover{opacity:1} .arrow svg{width:22px;height:44px}
+#prev{left:8px} #next{right:8px}
+#tname{position:fixed;left:0;right:0;top:44%;text-align:center;font-size:15px;font-weight:300;letter-spacing:.3em;color:#fff;text-shadow:0 0 8px rgba(0,0,0,.4);opacity:0;pointer-events:none}
+#tname.show{animation:tn 1.6s ease-out}
+@keyframes tn{0%{opacity:0}15%{opacity:.9}70%{opacity:.9}100%{opacity:0}}
